@@ -1,24 +1,38 @@
 fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
-author 'Kakarot'
-description 'Allows players to collect garbage for money'
-version '1.5.0'
+name 'vanta-garbagejob'
+author 'Vanta Core (based on qb-garbagejob by Kakarot)'
+description 'Garbage job for Vanta Core: routes, bags, the truck and the pay are all decided by the server'
+version '2.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-garbagejob'
+
+-- Resources that depend on qb-garbagejob keep working.
+provide 'qb-garbagejob'
 
 shared_scripts {
-	'@qb-core/shared/locale.lua',
-	'locales/en.lua',
-	'locales/*.lua',
-	'config.lua'
+    '@vanta-core/shared/locale.lua',
+    'locales/en.lua',
+    'locales/*.lua',
+    'config.lua',
 }
 
-client_script {
-	'@PolyZone/client.lua',
-	'@PolyZone/BoxZone.lua',
-	'@PolyZone/EntityZone.lua',
-	'@PolyZone/CircleZone.lua',
-	'@PolyZone/ComboZone.lua',
-	'client.lua'
+-- No PolyZone, qb-menu or progressbar needed: lib/ has the zones, the progress bar and the menu.
+client_scripts {
+    'lib/client.lua',
+    'lib/zones.lua',
+    'client/main.lua',
 }
 
-server_script 'server.lua'
+server_script 'server/main.lua'
+
+ui_page 'html/index.html'
+
+files {
+    'html/index.html',
+    'html/vanta.css',
+    'html/job.css',
+    'html/app.js',
+}
+
+dependency 'vanta-core'
